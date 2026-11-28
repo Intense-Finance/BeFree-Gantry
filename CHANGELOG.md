@@ -4,6 +4,9 @@ All notable changes to BeFree Gantry are documented here. This project uses [Sem
 
 ## [Unreleased]
 
+### Changed
+- Docs and tools only: `tools/wp_test.sh` and `tools/make_thumbs.py` no longer contain local file paths. They find the repository from their own location and read `BFG_WP` and `BFG_OUT` from the environment. No theme code changed.
+
 ## [1.2.3] - 2026-11-26
 
 ### Changed
