@@ -1,9 +1,11 @@
 #!/bin/bash
 # Local render test helper: sync theme into the local WP, apply a style preset / layout, screenshot.
 # Usage: wp_test.sh sync | preset <presetN> | layout <name> | shot <file> <w,h> <url>
-WP=/workspace/bfg-test/wordpress; TH=$WP/wp-content/themes/befree-gantry; OUT=/workspace/befree-gantry/test
+# Set BFG_WP to your local WordPress folder (default ./wordpress) and BFG_OUT to the screenshot folder (default ./test).
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+WP="${BFG_WP:-$PWD/wordpress}"; TH=$WP/wp-content/themes/befree-gantry; OUT="${BFG_OUT:-$PWD/test}"
 case "$1" in
- sync) rsync -a --delete --exclude custom /workspace/befree-gantry/repo/befree-gantry/ $TH/; rm -rf $TH/custom/css-compiled ;;
+ sync) rsync -a --delete --exclude custom "$REPO/befree-gantry/" $TH/; rm -rf $TH/custom/css-compiled ;;
  preset) python3 - "$2" "$TH" <<'PY'
 import yaml,sys
 p=yaml.safe_load(open(sys.argv[2]+'/gantry/presets.yaml'))[sys.argv[1]]['styles']

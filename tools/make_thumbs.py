@@ -2,9 +2,9 @@
 """Generate Gantry admin preset + layout thumbnails for BeFree Gantry."""
 import os
 from PIL import Image, ImageDraw, ImageFont
-ROOT = '/workspace/befree-gantry/repo'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repository root
 THEME = f'{ROOT}/befree-gantry'
-TEST = '/workspace/befree-gantry/test'
+TEST = os.environ.get('BFG_OUT', os.path.join(os.getcwd(), 'test'))  # folder holding the preset screenshots
 PV = f'{ROOT}/docs/previews'
 os.makedirs(f'{THEME}/admin/images/presets', exist_ok=True)
 os.makedirs(f'{THEME}/admin/images/layouts', exist_ok=True)
