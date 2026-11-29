@@ -4,6 +4,9 @@ All notable changes to BeFree Gantry are documented here. This project uses [Sem
 
 ## [Unreleased]
 
+### Changed
+- Documentation only. README screenshot caption: iw.je now redirects to intensewebs.com (live on WordPress since 28 November 2026, per The Boss's report). Theme files are unchanged, so the latest release stays 1.2.4.
+
 ## [1.2.4] - 2026-11-28
 
 ### Changed
