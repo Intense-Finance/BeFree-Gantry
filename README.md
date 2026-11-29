@@ -178,7 +178,7 @@ These were rendered on WordPress (latest, SQLite integration), Gantry 5.6.4 and 
 
 ## Screenshots
 
-BeFree Gantry 1.2.2 with the BeFree Navy style, on the [iw.je](https://iw.je) test site.
+BeFree Gantry 1.2.2 with the BeFree Navy style, on the iw.je test site. These screenshots were taken before 28 November 2026; since then iw.je redirects (301) to [intensewebs.com](https://intensewebs.com/), which The Boss reported went live on WordPress at 6:24 PM CST that day.
 
 | **Home, desktop 1440 px** | **Menu dropdown** |
 | --- | --- |
