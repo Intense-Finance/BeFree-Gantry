@@ -4,6 +4,13 @@ All notable changes to BeFree Gantry are documented here. This project uses [Sem
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-10
+
+### Changed
+- **Header search as a menu button, replaces the full-width bar from 1.3.0.** The search is now a compact Search button (magnifier, plus the word "Search" where it fits) at the end of the main menu row on every outline. Clicking it opens a small search box under the button (GET to the site root, `name="s"`). Escape or a click outside closes it. It sits beside the off-canvas menu button on phones. If the menu row has no room (long menus on tablets) the label is dropped, and if even the icon will not fit it floats at the bottom-left of the navigation bar, so the menu never wraps onto a new line because of it. Without JavaScript it is a plain link to `/?s=`. The button is kept out of the off-canvas copy of the menu.
+- The Page Settings toggle is now labeled **Header Search (menu button)**. The setting is still `page.header_search.enabled` (default on), so existing outlines keep working.
+- intensewebs.com: the old Custom HTML search form (`form.iw-search`, particle `custom-733`) stays hidden, so there is one search entry point.
+
 ## [1.3.0] - 2026-12-10
 
 ### Added

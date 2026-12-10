@@ -1,44 +1,99 @@
-{# BeFree Gantry header search bar. Shown at the top of every page of every outline.
+{# BeFree Gantry header search: a compact Search button in the main menu row (magnifier + short label) that opens a small search box.
+   Phones: the button sits beside the off-canvas hamburger. Without JavaScript it is a plain link to /?s=.
    Turn it off per outline: Gantry admin > Page Settings > Header Search > Disabled (page.header_search.enabled). Default: on. #}
 {% set bf_hs = gantry.config.get('page.header_search.enabled', 1) %}
 {% if bf_hs|string != '0' and bf_hs|string != '' %}
 <style id="bf-header-search-css">
-.bf-header-search{box-sizing:border-box;width:100%;background:var(--bf-ink,#070d14);border-bottom:1px solid var(--bf-line,#2a3a4e);padding:10px 16px;position:relative;z-index:5}
-.bf-header-search *{box-sizing:border-box}
-.bf-hs-form{display:flex;align-items:stretch;gap:0;width:100%;max-width:640px;margin:0 auto}
-.bf-hs-form .bf-hs-input{flex:1 1 auto;min-width:0;height:46px;margin:0;padding:0 16px;font:inherit;font-size:16px;line-height:46px;color:var(--bf-text,#f1f1ec);background:var(--bf-card,#101820);border:1px solid var(--bf-line,#2a3a4e);border-right:0;border-radius:8px 0 0 8px;box-shadow:none;-webkit-appearance:none;appearance:none;outline:0}
-.bf-hs-form .bf-hs-input::placeholder{color:var(--bf-muted,#a9b4bf);opacity:1}
-.bf-hs-form .bf-hs-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-.bf-hs-form .bf-hs-input:focus{border-color:var(--bf-link,#25f4ee);box-shadow:0 0 0 1px var(--bf-link,#25f4ee)}
-.bf-hs-form .bf-hs-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;min-width:52px;margin:0;padding:0 18px;cursor:pointer;font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;line-height:1;color:var(--bf-gold-ink,#1c1708);background:var(--bf-gold,#d7c785);border:1px solid var(--bf-gold,#d7c785);border-radius:0 8px 8px 0;transition:filter .15s}
-.bf-hs-form .bf-hs-btn:hover,.bf-hs-form .bf-hs-btn:focus-visible{filter:brightness(1.12);outline:2px solid var(--bf-link,#25f4ee);outline-offset:2px}
-.bf-hs-btn svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-@media (max-width:47.99rem){
- .bf-header-search{padding:8px 12px 8px 58px}
- .bf-hs-form .bf-hs-btn .bf-hs-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
- .bf-hs-form .bf-hs-btn{padding:0 14px}
-}
-@media (min-width:150rem){
- .bf-header-search{padding:14px 24px}
- .bf-hs-form{max-width:880px}
- .bf-hs-form .bf-hs-input,.bf-hs-form .bf-hs-btn{height:56px;line-height:56px}
- .bf-hs-form .bf-hs-input{font-size:20px}
- .bf-hs-form .bf-hs-btn{font-size:22px}
- .bf-hs-btn svg{width:24px;height:24px}
-}
-{# The older, buried IntenseWebs nav search is replaced by this bar: hide it, drop its empty column and give the menu the room. #}
-#g-page-surround > .bf-header-search ~ * form.iw-search{display:none}
-#g-page-surround > .bf-header-search ~ * .g-block:has(> .g-particle > form.iw-search){display:none}
-#g-page-surround > .bf-header-search ~ * .g-block:has(+ .g-block > .g-particle > form.iw-search){flex:1 1 0;width:auto;max-width:none}
+.bf-ms{position:absolute;top:11px;left:56px;z-index:11;visibility:hidden}
+.bf-ms.is-ready{visibility:visible}
+.bf-ms,.bf-ms *,.bf-ms-item *{box-sizing:border-box}
+/* phones: icon button beside the hamburger */
+.bf-ms > .bf-ms-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;margin:0;color:var(--bf-header-text,#f1f1ec);background:transparent;border:0;border-radius:6px;cursor:pointer;text-decoration:none;line-height:1}
+.bf-ms > .bf-ms-toggle:hover,.bf-ms > .bf-ms-toggle:focus-visible,.bf-ms.is-open > .bf-ms-toggle{color:var(--bf-link,#25f4ee);outline:0}
+.bf-ms > .bf-ms-toggle:focus-visible{box-shadow:0 0 0 2px var(--bf-link,#25f4ee)}
+.bf-ms-toggle svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.bf-ms-toggle .bf-ms-label{display:none!important}
+.bf-ms-panel{position:absolute;top:calc(100% + 6px);left:0;z-index:1000;display:none;width:min(320px,calc(100vw - 24px));padding:10px;background:var(--bf-ink,#070d14);border:1px solid var(--bf-line,#2a3a4e);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.55);text-align:left;font-weight:400;text-transform:none;letter-spacing:normal}
+.is-open > .bf-ms-panel{display:block}
+.bf-ms > .bf-ms-panel{left:-44px}
+.bf-ms-form{display:flex;margin:0;width:100%}
+.bf-ms-form .bf-ms-input{flex:1 1 auto;min-width:0;height:42px;margin:0;padding:0 12px;font:inherit;font-size:16px;line-height:42px;color:var(--bf-text,#f1f1ec);background:var(--bf-card,#101820);border:1px solid var(--bf-line,#2a3a4e);border-right:0;border-radius:6px 0 0 6px;box-shadow:none;-webkit-appearance:none;appearance:none;outline:0}
+.bf-ms-form .bf-ms-input::placeholder{color:var(--bf-muted,#a9b4bf);opacity:1}
+.bf-ms-form .bf-ms-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.bf-ms-form .bf-ms-input:focus{border-color:var(--bf-link,#25f4ee);box-shadow:0 0 0 1px var(--bf-link,#25f4ee)}
+.bf-ms-form .bf-ms-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:46px;height:42px;margin:0;padding:0;cursor:pointer;color:var(--bf-gold-ink,#1c1708);background:var(--bf-gold,#d7c785);border:1px solid var(--bf-gold,#d7c785);border-radius:0 6px 6px 0}
+.bf-ms-form .bf-ms-go:hover,.bf-ms-form .bf-ms-go:focus-visible{filter:brightness(1.12);outline:2px solid var(--bf-link,#25f4ee);outline-offset:1px}
+.bf-ms-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+/* menu row has no room (long menus on tablets): icon floats at the bottom-left corner of the navigation bar */
+.bf-ms-host{position:relative}
+.bf-ms.bf-ms-float{position:absolute;left:8px;top:auto;bottom:8px;z-index:11}
+.bf-ms-float > .bf-ms-panel{top:auto;bottom:calc(100% + 6px)}
+/* tablet and desktop: an item at the end of the main menu row (styled by the theme's own menu rules) */
+.bf-ms-item{position:relative}
+.bf-ms-item > .bf-ms-toggle{display:flex;align-items:center;gap:.45em;cursor:pointer}
+.g-main-nav .g-toplevel > li.bf-ms-item > .bf-ms-toggle{padding-left:.8rem!important;padding-right:.8rem!important}
+.bf-ms-item.is-open > .bf-ms-toggle,.bf-ms-item > .bf-ms-toggle:focus-visible{color:var(--bf-link,#25f4ee)}
+.bf-ms-item > .bf-ms-panel{left:auto;right:0;top:100%;margin-top:0}
+.bf-ms-item.show-label > .bf-ms-toggle .bf-ms-label{display:inline!important}
+@media (min-width:150rem){.bf-ms-panel{width:380px}.bf-ms-form .bf-ms-input{height:48px;line-height:48px;font-size:18px}.bf-ms-form .bf-ms-go{height:48px;width:54px}}
+{# The older, buried IntenseWebs nav search is replaced by this button: hide it, drop its empty column and give the menu the room. #}
+#g-page-surround form.iw-search{display:none}
+#g-page-surround .g-block:has(> .g-particle > form.iw-search){display:none}
+#g-page-surround .g-block:has(+ .g-block > .g-particle > form.iw-search){flex:1 1 0;width:auto;max-width:none}
 </style>
-<div class="bf-header-search" id="bf-header-search">
-    <form role="search" method="get" class="bf-hs-form" action="{{ site.url|default('') }}/">
-        <label for="bf-hs-q" class="screen-reader-text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{ __('Search for:', textdomain) }}</label>
-        <input type="search" id="bf-hs-q" class="bf-hs-input" name="s" value="" placeholder="{{ __('Search the site…', textdomain) }}" autocomplete="off" enterkeyhint="search" />
-        <button type="submit" class="bf-hs-btn" aria-label="{{ __('Search', textdomain) }}">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-            <span class="bf-hs-label">{{ __('Search', textdomain) }}</span>
-        </button>
-    </form>
+<noscript><style>.bf-ms{visibility:visible;left:auto;right:12px}.bf-ms-toggle .bf-ms-label{display:none!important}</style></noscript>
+<div class="bf-ms" id="bf-ms">
+    <a class="bf-ms-toggle g-menu-item-container" id="bf-ms-toggle" href="{{ site.url|default('') }}/?s=" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="bf-ms-panel" title="{{ __('Search', textdomain) }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+        <span class="bf-ms-label g-menu-item-title">{{ __('Search', textdomain) }}</span>
+        <span class="screen-reader-text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{ __('Search', textdomain) }}</span>
+    </a>
+    <div class="bf-ms-panel" id="bf-ms-panel">
+        <form role="search" method="get" class="bf-ms-form" action="{{ site.url|default('') }}/">
+            <label for="bf-ms-q" class="screen-reader-text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{ __('Search for:', textdomain) }}</label>
+            <input type="search" id="bf-ms-q" class="bf-ms-input" name="s" value="" placeholder="{{ __('Search the site…', textdomain) }}" autocomplete="off" enterkeyhint="search" />
+            <button type="submit" class="bf-ms-go" aria-label="{{ __('Search', textdomain) }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+        </form>
+    </div>
 </div>
+<script>
+(function(){
+  var root=document.getElementById('bf-ms');
+  if(!root||!window.matchMedia){return;}
+  var toggle=document.getElementById('bf-ms-toggle'),panel=document.getElementById('bf-ms-panel'),input=document.getElementById('bf-ms-q'),
+      home=root.parentNode,mq=window.matchMedia('(min-width: 48rem)'),li=null,box=root;
+  function close(focus){box.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');if(focus){toggle.focus();}}
+  function open(){box.classList.add('is-open');toggle.setAttribute('aria-expanded','true');setTimeout(function(){input.focus();},0);}
+  function rows(ul){var t=[],n=0,last=-999;for(var i=0;i<ul.children.length;i++){var r=ul.children[i].getBoundingClientRect();if(r.height){t.push(r.top);}}t.sort(function(x,y){return x-y;});for(i=0;i<t.length;i++){if(t[i]-last>12){n++;last=t[i];}}return n;}
+  function toRoot(host){root.appendChild(toggle);root.appendChild(panel);box=root;if(host){host.classList.add('bf-ms-host');host.appendChild(root);root.classList.add('bf-ms-float');}else{home.insertBefore(root,home.firstChild);root.classList.remove('bf-ms-float');}}
+  function place(){
+    var ul=document.querySelector('#g-page-surround .g-main-nav > ul.g-toplevel');
+    close(false);
+    if(li&&li.parentNode){li.parentNode.removeChild(li);}
+    root.classList.remove('bf-ms-float');
+    if(mq.matches&&ul&&ul.offsetParent!==null){
+      var before=rows(ul);
+      if(!li){li=document.createElement('li');li.className='g-menu-item g-standard bf-ms-item';}li.classList.remove('show-label');
+      li.appendChild(toggle);li.appendChild(panel);ul.appendChild(li);box=li;
+      li.classList.add('show-label');
+      if(rows(ul)>before){li.classList.remove('show-label');}
+      if(rows(ul)>before){li.parentNode.removeChild(li);toRoot(document.getElementById('g-navigation')||ul.parentNode);}
+    }else{toRoot(null);}
+    root.classList.add('is-ready');
+  }
+  toggle.addEventListener('click',function(e){e.preventDefault();if(box.classList.contains('is-open')){close(true);}else{open();}});
+  document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&box.classList.contains('is-open')){close(true);}});
+  document.addEventListener('click',function(e){if(box.classList.contains('is-open')&&!box.contains(e.target)){close(false);}});
+  /* Gantry copies the main menu into the off-canvas menu: keep the search button out of that copy. */
+  var oc=document.getElementById('g-offcanvas');
+  function clean(){if(oc){var n=oc.querySelectorAll('.bf-ms-item,#bf-ms-toggle,#bf-ms-panel');for(var i=0;i<n.length;i++){if(n[i].parentNode){n[i].parentNode.removeChild(n[i]);}}}}
+  if(oc&&window.MutationObserver){new MutationObserver(clean).observe(oc,{childList:true,subtree:true});}
+  function init(){place();clean();}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+  if(mq.addEventListener){mq.addEventListener('change',place);}else if(mq.addListener){mq.addListener(place);}
+  var rt;function later(){clearTimeout(rt);rt=setTimeout(function(){if(!box.classList.contains("is-open")){place();}},150);}
+  window.addEventListener('load',later);window.addEventListener('resize',later);
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(later);}
+})();
+</script>
 {% endif %}

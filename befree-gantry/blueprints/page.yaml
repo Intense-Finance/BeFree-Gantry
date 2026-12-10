@@ -16,8 +16,8 @@ form:
 
     header_search.enabled:
       type: select.select
-      label: Header Search
-      description: Show the search bar at the top of every page of this outline.
+      label: Header Search (menu button)
+      description: Show the Search button in the main menu (beside the menu button on phones) on every page of this outline.
       default: 1
       options:
         1: Enabled
