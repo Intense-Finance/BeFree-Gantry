@@ -4,6 +4,11 @@ All notable changes to BeFree Gantry are documented here. This project uses [Sem
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-10
+
+### Changed
+- **Icon-only Search button in the header menu row.** The visible word "Search" is removed from the button on every size to save space; only the magnifying-glass icon shows. The button keeps an accessible name: `aria-label="Search"` plus a visually hidden "Search" span. The dropdown search box and the no-JavaScript fallback link to `/?s=` are unchanged.
+
 ## [1.3.1] - 2026-12-10
 
 ### Changed

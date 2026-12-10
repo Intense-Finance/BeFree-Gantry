@@ -1,4 +1,4 @@
-{# BeFree Gantry header search: a compact Search button in the main menu row (magnifier + short label) that opens a small search box.
+{# BeFree Gantry header search: a compact Search button in the main menu row (magnifier icon only) that opens a small search box.
    Phones: the button sits beside the off-canvas hamburger. Without JavaScript it is a plain link to /?s=.
    Turn it off per outline: Gantry admin > Page Settings > Header Search > Disabled (page.header_search.enabled). Default: on. #}
 {% set bf_hs = gantry.config.get('page.header_search.enabled', 1) %}
@@ -12,7 +12,7 @@
 .bf-ms > .bf-ms-toggle:hover,.bf-ms > .bf-ms-toggle:focus-visible,.bf-ms.is-open > .bf-ms-toggle{color:var(--bf-link,#25f4ee);outline:0}
 .bf-ms > .bf-ms-toggle:focus-visible{box-shadow:0 0 0 2px var(--bf-link,#25f4ee)}
 .bf-ms-toggle svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.bf-ms-toggle .bf-ms-label{display:none!important}
+
 .bf-ms-panel{position:absolute;top:calc(100% + 6px);left:0;z-index:1000;display:none;width:min(320px,calc(100vw - 24px));padding:10px;background:var(--bf-ink,#070d14);border:1px solid var(--bf-line,#2a3a4e);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.55);text-align:left;font-weight:400;text-transform:none;letter-spacing:normal}
 .is-open > .bf-ms-panel{display:block}
 .bf-ms > .bf-ms-panel{left:-44px}
@@ -34,18 +34,16 @@
 .g-main-nav .g-toplevel > li.bf-ms-item > .bf-ms-toggle{padding-left:.8rem!important;padding-right:.8rem!important}
 .bf-ms-item.is-open > .bf-ms-toggle,.bf-ms-item > .bf-ms-toggle:focus-visible{color:var(--bf-link,#25f4ee)}
 .bf-ms-item > .bf-ms-panel{left:auto;right:0;top:100%;margin-top:0}
-.bf-ms-item.show-label > .bf-ms-toggle .bf-ms-label{display:inline!important}
 @media (min-width:150rem){.bf-ms-panel{width:380px}.bf-ms-form .bf-ms-input{height:48px;line-height:48px;font-size:18px}.bf-ms-form .bf-ms-go{height:48px;width:54px}}
 {# The older, buried IntenseWebs nav search is replaced by this button: hide it, drop its empty column and give the menu the room. #}
 #g-page-surround form.iw-search{display:none}
 #g-page-surround .g-block:has(> .g-particle > form.iw-search){display:none}
 #g-page-surround .g-block:has(+ .g-block > .g-particle > form.iw-search){flex:1 1 0;width:auto;max-width:none}
 </style>
-<noscript><style>.bf-ms{visibility:visible;left:auto;right:12px}.bf-ms-toggle .bf-ms-label{display:none!important}</style></noscript>
+<noscript><style>.bf-ms{visibility:visible;left:auto;right:12px}</style></noscript>
 <div class="bf-ms" id="bf-ms">
-    <a class="bf-ms-toggle g-menu-item-container" id="bf-ms-toggle" href="{{ site.url|default('') }}/?s=" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="bf-ms-panel" title="{{ __('Search', textdomain) }}">
+    <a class="bf-ms-toggle g-menu-item-container" id="bf-ms-toggle" href="{{ site.url|default('') }}/?s=" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="bf-ms-panel" aria-label="{{ __('Search', textdomain) }}" title="{{ __('Search', textdomain) }}">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-        <span class="bf-ms-label g-menu-item-title">{{ __('Search', textdomain) }}</span>
         <span class="screen-reader-text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{ __('Search', textdomain) }}</span>
     </a>
     <div class="bf-ms-panel" id="bf-ms-panel">
@@ -73,10 +71,9 @@
     root.classList.remove('bf-ms-float');
     if(mq.matches&&ul&&ul.offsetParent!==null){
       var before=rows(ul);
-      if(!li){li=document.createElement('li');li.className='g-menu-item g-standard bf-ms-item';}li.classList.remove('show-label');
+      if(!li){li=document.createElement('li');li.className='g-menu-item g-standard bf-ms-item';}
       li.appendChild(toggle);li.appendChild(panel);ul.appendChild(li);box=li;
-      li.classList.add('show-label');
-      if(rows(ul)>before){li.classList.remove('show-label');}
+
       if(rows(ul)>before){li.parentNode.removeChild(li);toRoot(document.getElementById('g-navigation')||ul.parentNode);}
     }else{toRoot(null);}
     root.classList.add('is-ready');
