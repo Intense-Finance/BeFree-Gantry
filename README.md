@@ -4,7 +4,7 @@ Made by Intense Finance (https://if.finance)
 
 A dark, industrial **Gantry 5** theme for WordPress. It blends the **BeFree** look (navy, gold, Barlow Condensed, chamfered "industrial" cards) with the **if.finance** neon palette (lime "live" accents and cyan links).
 
-* Version: **1.2.4**
+* Version: **1.3.0**
 * Requires: WordPress 6.0+ and the free **[Gantry 5 Framework](https://gantry.org/) plugin**
 * Gantry 5 framework: **minimum 5.5**, **recommended 5.6.7** (WordPress.org plugin, 4 November 2026). See [Gantry 5.6.7](#gantry-567).
 * PHP: **8.1+** with Gantry 5.5.25 and 5.6.x (the 5.6.7 plugin declares `Requires PHP: 8.1.0`). Gantry 5.5.0 itself allowed PHP 5.6.20.

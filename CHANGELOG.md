@@ -7,6 +7,15 @@ All notable changes to BeFree Gantry are documented here. This project uses [Sem
 ### Changed
 - Documentation only. README screenshot caption: iw.je now redirects to intensewebs.com (live on WordPress since 28 November 2026, per The Boss's report). Theme files are unchanged, so the latest release stays 1.2.4.
 
+## [1.3.0] - 2026-12-10
+
+### Added
+- **Header search bar** on every page of every outline: a full-width bar above the header with a search field and a gold Search button (`views/partials/header-search.html.twig`, loaded from a new `views/partials/page.html.twig` override through the `page_top` block). It is a plain `GET` form to the site root with `name="s"`, so it uses WordPress search. The field is 16px type with a 46px tall touch target on phones (it sits right of the off-canvas menu button), 640px wide on tablet and HD, and 880px wide at 2400px and up. Colors come from the `--bf-*` palette variables, so it follows the active style preset.
+- **Page Settings > Header Search** (Enabled / Disabled, default Enabled) in `blueprints/page.yaml`, per outline. Set `page.header_search.enabled` to `0` to turn it off.
+
+### Changed
+- On intensewebs.com the old Custom HTML search form (`form.iw-search`, Gantry particle `custom-733`) is hidden when the bar is on, its empty column is dropped and the menu takes the room, so the menu wraps onto fewer lines.
+
 ## [1.2.4] - 2026-11-28
 
 ### Changed

@@ -13,3 +13,12 @@ form:
       type: input.text
       label: Body Class
       default: gantry
+
+    header_search.enabled:
+      type: select.select
+      label: Header Search
+      description: Show the search bar at the top of every page of this outline.
+      default: 1
+      options:
+        1: Enabled
+        0: Disabled

@@ -1,0 +1,19 @@
+{# BeFree Gantry: page wrapper override. Same as the Gantry platform partial, plus the header search bar (page_top block). #}
+{% extends "@nucleus/page.html.twig" %}
+
+{% block page_head -%}
+    {% if page_head %}
+        {{ page_head|raw }}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{%- endblock %}
+
+{% block page_top -%}
+    {% include 'partials/header-search.html.twig' %}
+{%- endblock %}
+
+{% block page_footer %}
+    {% do gantry.platform.finalize() %}
+    {{ wp_footer|raw }}
+{% endblock %}
